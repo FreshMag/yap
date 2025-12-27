@@ -17,4 +17,4 @@ plugins {
 }
 
 rootProject.name = "yap"
-include("app", "list")
+include("app", "lexer", "utilities")
