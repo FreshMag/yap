@@ -2,7 +2,10 @@
 # https://docs.gradle.org/current/userguide/platforms.html#sub::toml-dependencies-format
 
 [versions]
+kotest = "6.0.7"
 kotlin-gradle-plugin = "2.2.20"
 
 [libraries]
+kotest = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin-gradle-plugin" }
+subjekt = "io.github.mini-roostico:subjekt-jvm:2.2.0"

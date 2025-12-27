@@ -1,0 +1,60 @@
+name: Simple Test cases
+parameters:
+  - name: id
+    values:
+    - ident
+    - _ident
+    - ident123
+    - ident_123
+    - IDENT
+    - ident?
+    - ident!
+    - ident<
+    - "ident>"
+  - name: number
+    values:
+    - "0"
+    - "123"
+    - "4567"
+    - "89012"
+    - "345678"
+  - name: float_num
+    values:
+    - "0.0"
+    - "123.45"
+    - "0.6789"
+    - "3.14159"
+    - "2.71828"
+  - name: op
+    values:
+    - "+"
+    - "-"
+    - "*"
+    - "/"
+
+subjects:
+  - name: |-
+      ${{ id }}
+      
+      IDENTIFIER(${{ id }})
+
+  - name: |-
+      ${{ number }}
+        
+      INTEGER(${{ number }})
+
+  - name: |-
+      ${{ float_num }}
+            
+      FLOAT(${{ float_num }})
+
+  - name: |-
+      ${{ id }} ${{ op }} ${{ number }}
+      
+      IDENTIFIER(${{ id }}), ${{ getOpName(op) }}, INTEGER(${{ number }})
+
+  - name: |-
+      (${{ id }} ${{ op }} ${{ number }}) ${{ op }} ${{ float_num }}
+      
+      LPAREN, IDENTIFIER(${{ id }}), ${{ getOpName(op) }}, INTEGER(${{ number }}), RPAREN, ${{ getOpName(op) }} 
+      FLOAT(${{ float_num }})
