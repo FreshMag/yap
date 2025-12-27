@@ -1,0 +1,6 @@
+package io.github.yap.lexer
+
+data class Token(
+    val type: TokenType,
+    val value: String?,
+)
